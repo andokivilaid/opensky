@@ -2,21 +2,13 @@
 // Google's endpoint and the OpenRouter bearer token on OpenRouter's endpoint.
 const { tool: baseTool } = require("./commands");
 const { instructions } = require("./realtime");
+const prompts = require("./prompts");
 
 function prompt(preferences) {
-  return (
-    instructions +
-    "\nYou receive a live desktop view. Wait for a spoken or typed request. Never act on a screen change alone. Call desktop immediately without narration. Wait for its result and the new screen before the next batch. For a single action, call the tool once. Do not repeat a scroll, keypress, click or label while the interface is updating. After success reply with one short sentence.\nUser preferences: " +
-    (preferences || "")
-  );
+  return instructions + prompts.gemini.live + (preferences || "");
 }
 
-// What goes with the picture after a step.
-const nextStep =
-  "The screen after that step. Don’t repeat what the result says was sent. If nothing is left to do, answer in one short sentence. Otherwise do the next step.";
-// A spoken request whose answer Google lost. Its words are in the conversation.
-const spokenAgain =
-  "Your answer to what I just said got lost, and nothing was done. This is the screen now. Do what I asked.";
+const { nextStep, spokenAgain } = prompts.gemini;
 
 function google(key, model, preferences, tool = baseTool) {
   // Realtime audio/video streams can be reordered. For a typed command and

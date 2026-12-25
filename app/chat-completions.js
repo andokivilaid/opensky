@@ -1,4 +1,5 @@
 const { conversation } = require("./conversation");
+const prompts = require("./prompts");
 const { Speech, noTranscript } = require("./speech");
 const { readMessage, IncompleteResponseError } = require("./chat-stream");
 const { quickInstructions: instructions } = require("./realtime");
@@ -180,7 +181,7 @@ class ChatCompletions {
             i
               ? {
                   type: "text",
-                  text: mode || "Updated screen after your actions.",
+                  text: mode || prompts.updated,
                 }
               : prompt,
             ...(hint ? [{ type: "text", text: hint }] : []),

@@ -53,6 +53,7 @@ const {
   spokenStop,
   whisperLanguage,
 } = require("./languages");
+const prompts = require("./prompts");
 const { LocalCommands, folders, programs, validate } = require("./commands");
 const { windowsApps, openWindowsApp } = require("./windows-apps");
 const Live = require("./realtime");
@@ -3214,8 +3215,7 @@ function connect() {
     preferences: [
       languageInstructions(config.language),
       config.preferences,
-      windowOnly.active &&
-        "Only the selected window is shared. Use single native buttons at their centers, plain text or navigation keys. Use Page Up and Page Down to scroll. No global shortcuts, pointer gestures, app launches, clipboard or recording.",
+      windowOnly.active && prompts.selectedWindow,
     ]
       .filter(Boolean)
       .join("\n"),

@@ -1,14 +1,14 @@
 // Only request/response vision connections can return a close-up as their
 // next (and only) image. The executor never accepts a zoom action.
 const { validate, modelTool, modelSteps } = require("./commands");
+const prompts = require("./prompts");
 
-const zoomInstructions =
-  ' If a small target is unclear, inspect it first. Use zoom alone in steps, for example [{"action":"zoom","x":400,"y":300,"w":200,"h":150,"effect":"none"}]. Give the top left and size as whole numbers on the 0–1000 full screen. Keep w and h between 10 and 500 and the rectangle inside the screen. This only reads the screen. At most three close-ups per request.';
-const detailPrompt =
-  "Close-up only. Use 0 to 1000 across this image, starting at its top left. Ignore earlier coordinates. Answer, give ONE action at a point in this image, or wait to return to the full screen. Never guess.";
-const fullPrompt = "Full screen again. Use full-screen coordinates.";
-const outdatedPrompt =
-  "That part of the screen changed in the meantime, so there is no close-up. This is the full screen now. Decide again from it without the same close-up. Use full-screen coordinates.";
+const {
+  tool: zoomInstructions,
+  closeUp: detailPrompt,
+  full: fullPrompt,
+  outdated: outdatedPrompt,
+} = prompts.zoom;
 const desktopTool = (client) =>
   modelTool(client, typeof client.zoom === "function" ? zoomInstructions : "");
 

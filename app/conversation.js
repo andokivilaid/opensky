@@ -1,3 +1,5 @@
+const prompts = require("./prompts");
+
 // A new desktop frame can drown out a correction to the previous answer.
 // Recognize only explicit conversation cues. An ambiguous follow-up, a visual
 // question or a request to act still goes through the normal desktop path.
@@ -30,12 +32,7 @@ function conversation(text, history, preferences) {
   return [
     {
       role: "system",
-      content: [
-        "Answer briefly from the conversation. Use the user's latest correction to resolve references, even if it contradicts an earlier answer. If the conversation does not say, ask for clarification. No current screen or desktop actions are available for this reply.",
-        preferences,
-      ]
-        .filter(Boolean)
-        .join("\n"),
+      content: [prompts.followUp, preferences].filter(Boolean).join("\n"),
     },
     ...history,
     { role: "user", content: text },

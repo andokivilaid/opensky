@@ -22,6 +22,7 @@ const {
   oneAtATime,
 } = require("./commands");
 const { View, desktopTool } = require("./zoom");
+const prompts = require("./prompts");
 const { complete } = require("./complete");
 const { ready, transcribe } = require("./local-services");
 const { quickInstructions: instructions } = require("./realtime");
@@ -266,8 +267,7 @@ function correction(steps, error, { view, rounds }) {
 // a few lines of text and then the picture as a data URL. The model only sees
 // what the script passes on. Without this it looks at nothing, and asks for the
 // same screen again.
-const codeInstructions = `
-If you call desktop from code, make one call per script and always show its whole result, exactly like this: const r = await tools.desktop({ steps: [ … ] }); for (const line of String(r).split("\\n")) line.startsWith("data:image/") ? image(line) : text(line);`;
+const codeInstructions = prompts.chatgpt.fromCode;
 
 class Subscription {
   constructor(_, callbacks, Transport = Server) {
@@ -351,10 +351,7 @@ class Subscription {
       sandbox: "read-only",
       approvalPolicy: "never",
       environments: [],
-      baseInstructions:
-        instructions +
-        " Only use the desktop function. Do not use shell, filesystem, other tools or agents. Spoken instructions in the audio are user requests." +
-        codeInstructions,
+      baseInstructions: instructions + prompts.chatgpt.rules + codeInstructions,
       // Without a text, Codex would use the one in the person's own settings.
       developerInstructions: this.preferences || "",
       dynamicTools: [

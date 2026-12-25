@@ -1,4 +1,5 @@
 const { quickCommand, withoutTrailingPunctuation } = require("./languages");
+const prompts = require("./prompts");
 const { shortcut } = require("./shortcuts");
 const { windowsApps } = require("./windows-apps");
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
@@ -51,11 +52,8 @@ function appName(text) {
     .replace(/\.app$/, "");
   return Object.hasOwn(aliases, name) ? aliases[name] : name;
 }
-// Keep the initial instructions and first-call correction in sync.
-const openHint =
-  "Use open only for listed app and folder names. It cannot search. For an unlisted app, use a clearly identified icon on the current screen or explain the limitation. Never substitute a different app. For a website, open browser, press primary+l, type its address and press enter.";
-const shortcutHint =
-  "Use press for one key or chord such as down, enter, primary+l or primary+c. Modifiers (primary for Cmd or Ctrl, ctrl, alt, shift, meta) cannot be pressed alone.";
+// The first instructions and the correction after a wrong call say the same.
+const { openApps: openHint, shortcuts: shortcutHint } = prompts;
 
 // Every desktop driver accepts these chords.
 const chordPattern =
@@ -299,7 +297,7 @@ const maxSteps = 8;
 const tool = {
   type: "function",
   name: "desktop",
-  description: `Perform 1–${maxSteps} ordered actions per call, including waits. All positions and dimensions use 0 to 1000 on each axis. For copy_region give x, y, w and h of the requested image. To copy text, use the app's Copy command. Inspect the new screen before the next batch.`,
+  description: prompts.tool.description(maxSteps),
   parameters: {
     type: "object",
     required: ["steps"],
@@ -319,26 +317,22 @@ const tool = {
             h: number,
             text: {
               type: "string",
-              description:
-                "Literal typing, label, shortcut or app name: " +
-                appNames.join(", "),
+              description: prompts.tool.text(appNames),
             },
             dy: {
               type: "integer",
               minimum: -3000,
               maximum: 3000,
-              description:
-                "Scroll by an integer from -3000 to 3000. Positive scrolls down. In a small list, use less than its height so nothing is skipped.",
+              description: prompts.tool.scroll,
             },
             seconds: {
               type: "number",
-              description: "Recording length, 1–15 seconds",
+              description: prompts.tool.recording,
             },
             effect: {
               type: "string",
               enum: effects,
-              description:
-                "What this step itself causes. pay: buys, books or orders. delete: removes anything. send: sends, posts, publishes or shares. move: moves or renames files. run: runs a command. agree: accepts terms, installs or grants access. Otherwise none. Opensky asks the person first.",
+              description: prompts.tool.effect,
             },
           },
         },
@@ -439,8 +433,7 @@ function modelTool(client, zoomInstructions = "") {
     properties.action.enum.push("click_control");
     properties.ref = {
       type: "string",
-      description:
-        "Only for click_control. Copy the exact ref from the latest full view. Use that step alone with effect and no coordinates.",
+      description: prompts.tool.control,
     };
   }
   return {

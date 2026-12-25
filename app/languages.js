@@ -1,4 +1,5 @@
 const phrases = require("./phrases.json");
+const prompts = require("./prompts");
 
 // The picker and the prompt use the same closed list. Never interpolate a raw
 // setting as an instruction, or send an arbitrary locale to whisper-server.
@@ -47,17 +48,8 @@ function whisperLanguage(value) {
 function languageInstructions(value) {
   const id = languageCode(value);
   const rule =
-    id === "auto"
-      ? "Reply in the language of the latest spoken or typed request, regardless of the screen language."
-      : "Expect spoken and typed requests in " +
-        name(id) +
-        " and reply in " +
-        name(id) +
-        ".";
-  return (
-    rule +
-    " Honor explicit language requests. Preserve literal text, names and UI labels. Keep tool names, parameters, app IDs and shortcut keys unchanged."
-  );
+    id === "auto" ? prompts.language.auto : prompts.language.fixed(name(id));
+  return rule + prompts.language.always;
 }
 // Resolve UI wording only for scripts in the bundled phrasebook.
 function phraseId(id) {
