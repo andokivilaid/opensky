@@ -129,6 +129,22 @@ test("Google setup blocks media until handshake and typed input starts no backgr
   });
   assert.deepEqual(answers, ["Blue."]);
 });
+test("Gemini Live 1 opens with a setup Google accepts for it", async (t) => {
+  const { bot } = setup(t, "gemini", { model: "gemini-live-1" });
+  const ws = await (async () => {
+    const ready = bot.voiceReady();
+    bot.ws.open();
+    bot.ws.message({ setupComplete: {} });
+    await ready;
+    return bot.ws;
+  })();
+  const config = ws.sent[0].setup;
+  assert.equal(config.model, "models/gemini-live-1");
+  // It refuses these. Silent results only work without a thinking level.
+  assert(!("historyConfig" in config));
+  assert(!("transparent" in config.sessionResumption));
+  assert(!("thinkingConfig" in config.generationConfig));
+});
 test("Gemini pairs controls with the typed turn and final tool image", async (t) => {
   const frames = [blue, red],
     observed = [];

@@ -235,7 +235,7 @@ Opensky doesn’t have an AI of its own. You choose one, and you can change it w
 | Key from | Starts with | Live conversation |
 | --- | --- | --- |
 | OpenAI | GPT-6.1 Terra | GPT Realtime 2.1 |
-| Google | Gemini 4 Live, which is a live conversation | Gemini 4 Live or 3.8 Live. Turn it off to use Gemini 4 Neon |
+| Google | Gemini 4 Live, which is a live conversation | Gemini 4 Live, Live 1 or 3.8 Live. Turn it off to use Gemini 4 Neon or Helium |
 | OpenRouter | GPT-6.1 Terra | Gemini 3.8 Live |
 | Vercel AI Gateway | GPT-6.1 Terra | – |
 | DeepSeek | DeepSeek Flash | – |

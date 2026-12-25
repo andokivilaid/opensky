@@ -239,9 +239,14 @@ const pages = {
   ai() {
     const service = serviceFor(prefs.provider);
     const chat = prefs.provider === "chatgpt";
+    const live = isLive(prefs.provider);
+    // The switch below turns a live conversation on. While it's on, the other
+    // live models of the same connection can be chosen here.
     const list = chat
       ? chatModels.map((m) => ({ ...m, connection: "chatgpt" }))
-      : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
+      : (service?.models || []).filter(
+          (m) => !m.live || (live && m.connection === prefs.provider),
+        );
     const current = prefs.provider + " " + prefs.model;
     const key = (m) => m.connection + " " + m.id;
     if (prefs.model && !list.some((m) => key(m) === current))
@@ -252,7 +257,6 @@ const pages = {
         detail: tr("The one you chose"),
       });
     const pair = livePair(prefs.provider);
-    const live = isLive(prefs.provider);
     const name = tr(serviceName(prefs.provider));
     return [
       section(

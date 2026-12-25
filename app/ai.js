@@ -43,6 +43,13 @@ const services = [
       },
       {
         connection: "gemini",
+        id: "gemini-live-1",
+        name: "Gemini Live 1",
+        detail: "The newest live model. Your voice and screen go to Google.",
+        live: true,
+      },
+      {
+        connection: "gemini",
         id: "gemini-3.8-live",
         name: "Gemini 3.8 Live",
         detail: "The earlier version. Also hears you directly.",
@@ -53,6 +60,12 @@ const services = [
         id: "gemini-4-neon",
         name: "Gemini 4 Neon",
         detail: "Your voice stays on this computer.",
+      },
+      {
+        connection: "google",
+        id: "gemini-helium",
+        name: "Gemini Helium",
+        detail: "Google’s newest. Your voice stays on this computer.",
       },
     ],
   },

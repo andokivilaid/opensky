@@ -33,6 +33,12 @@ test("every suggested model belongs to a connection the app can open", () => {
   assert.equal(ai.livePair("openai").live.connection, "api");
   assert.equal(ai.livePair("gemini").quiet.id, "gemini-4-neon");
   assert.equal(ai.livePair("deepseek"), null);
+  // Newer Google models can be chosen without changing where a key starts.
+  assert(liveModels.gemini.includes("gemini-live-1"));
+  assert.equal(ai.modelName("gemini-live-1"), "Gemini Live 1");
+  assert.equal(ai.modelName("gemini-helium"), "Gemini Helium");
+  assert.equal(defaults.gemini, "gemini-4-live");
+  assert.equal(defaults.google, "gemini-4-neon");
 });
 
 test("checking a key sends it to its own service and never repeats it in errors", async () => {

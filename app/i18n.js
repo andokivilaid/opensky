@@ -297,6 +297,10 @@ const korean = {
   "The earlier version. Also hears you directly.":
     "이전 버전입니다. 마찬가지로 음성을 직접 듣습니다.",
   "Your voice stays on this computer.": "음성은 이 컴퓨터에만 남습니다.",
+  "The newest live model. Your voice and screen go to Google.":
+    "최신 실시간 모델입니다. 음성과 화면이 Google로 전송됩니다.",
+  "Google’s newest. Your voice stays on this computer.":
+    "Google의 최신 모델입니다. 음성은 이 컴퓨터에만 남습니다.",
   "Anthropic’s small, quick model.": "Anthropic의 작고 빠른 모델입니다.",
   "Google’s quick model.": "Google의 빠른 모델입니다.",
   "Your voice and screen go to OpenRouter and Google.":
@@ -1190,6 +1194,10 @@ const simplifiedChinese = {
   "The earlier version. Also hears you directly.":
     "较早的版本。同样会直接聆听。",
   "Your voice stays on this computer.": "你的声音保留在这台电脑上。",
+  "The newest live model. Your voice and screen go to Google.":
+    "最新的实时模型。你的声音和屏幕会发送给 Google。",
+  "Google’s newest. Your voice stays on this computer.":
+    "Google 的最新模型。你的声音保留在这台电脑上。",
   "Anthropic’s small, quick model.": "Anthropic 的小型快速模型。",
   "Google’s quick model.": "Google 的快速模型。",
   "Your voice and screen go to OpenRouter and Google.":
@@ -2115,6 +2123,10 @@ const traditionalChinese = {
   "The earlier version. Also hears you directly.":
     "較早的版本，同樣會直接聆聽。",
   "Your voice stays on this computer.": "你的聲音保留在這台電腦上。",
+  "The newest live model. Your voice and screen go to Google.":
+    "最新的即時模型。你的聲音和螢幕會傳送給 Google。",
+  "Google’s newest. Your voice stays on this computer.":
+    "Google 的最新模型。你的聲音保留在這台電腦上。",
   "Anthropic’s small, quick model.": "Anthropic 的小型快速模型。",
   "Google’s quick model.": "Google 的快速模型。",
   "Your voice and screen go to OpenRouter and Google.":
